@@ -1,0 +1,30 @@
+package pl.pjatk.artszcz;
+
+import org.junit.jupiter.api.Test;
+import org.mockito.Mockito;
+
+import java.util.Optional;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+class TicketServiceSimpleMockTest {
+
+    @Test
+    void shouldChangeStatusWithSimpleMock() {
+
+        // GIVEN
+        TicketStorage storage = Mockito.mock(TicketStorage.class);
+        TicketService service = new TicketService(storage);
+
+        Ticket ticket = new Ticket(TicketStatus.NEW, 1, 0, 1);
+
+        Mockito.when(storage.getTicketById(1))
+                .thenReturn(Optional.of(ticket));
+
+        // WHEN
+        service.changeStatus(1, TicketStatus.DONE);
+
+        // THEN
+        assertEquals(TicketStatus.DONE, ticket.getStatus());
+    }
+}
